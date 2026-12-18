@@ -1,0 +1,212 @@
+/* Colors: dark by default */
+:root {
+  --bg: #0f1b2d;
+  --bg2: #1b2f4f;
+  --panel: #17263d;
+  --text: #e8eef7;
+  --muted: #a9b8cf;
+  --accent: #f2b84b;
+  --on-accent: #0f1b2d;
+  --line: #3b4f72;
+  --shadow: none;
+}
+
+/* Light mode: follows the device setting */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f1f4fa;
+    --bg2: #ffffff;
+    --panel: #ffffff;
+    --text: #14213a;
+    --muted: #4a5a75;
+    --accent: #8f5a00;
+    --on-accent: #ffffff;
+    --line: #c6d0e0;
+    --shadow: 0 2px 10px rgba(20, 33, 58, 0.08);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, var(--bg2), var(--bg) 60%) fixed;
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header: photo and name, stacked on phones, side by side on wide screens */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2rem;
+  text-align: center;
+}
+
+header img {
+  width: 9rem;
+  height: 9rem;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  object-fit: cover;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+/* Name types itself once; the cursor blinks a few times, then disappears */
+h1 {
+  display: inline-block;
+  max-width: 100%;
+  width: 25ch;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(1.1rem, 5.2vw, 2.2rem);
+  color: var(--accent);
+  border-inline-end: 0.12em solid transparent;
+  animation: typing 2.5s steps(25) 1, caret 0.8s step-end 4;
+}
+
+/* Arabic name: normal font, simple fade */
+h1:lang(ar) {
+  width: auto;
+  font-family: inherit;
+  border: 0;
+  animation: fade 1.2s ease 1;
+}
+
+header p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Contact buttons */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+nav a {
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+nav a:first-child,
+nav a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Layout: one column on phones, two on wide screens */
+main {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+@media (min-width: 750px) {
+  header {
+    flex-direction: row;
+    gap: 2rem;
+    text-align: start;
+  }
+  nav { justify-content: flex-start; }
+  main { grid-template-columns: 1fr 1fr; }
+  .wide { grid-column: 1 / -1; }
+}
+
+section {
+  background: var(--panel);
+  padding: 1.5rem;
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+p { color: var(--muted); }
+
+/* Lists shown as small tags */
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  transition: transform 0.2s, border-color 0.2s, color 0.2s;
+}
+
+li:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2rem;
+}
+
+/* Animations */
+@keyframes typing {
+  from { width: 0; }
+}
+
+@keyframes caret {
+  0%, 49% { border-color: var(--accent); }
+  50%, 100% { border-color: transparent; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 0 transparent; }
+  to   { box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 50%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1, header img { animation: none; }
+  li, nav a { transition: none; }
+}
